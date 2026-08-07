@@ -125,3 +125,39 @@ INSERT INTO `user` (`username`, `password`, `nickname`, `role`)
 VALUES ('admin', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '系统管理员', 'ADMIN')
 ON DUPLICATE KEY UPDATE `username`=`username`;
 -- 说明: 上面 admin 密码为 'admin123' 的 BCrypt 占位, 首次启动后建议修改
+
+-- ============================================================
+-- 四川新高考规则扩展（2025）
+-- ============================================================
+
+-- 院校专业组表（新高考投档单位）
+CREATE TABLE IF NOT EXISTS `major_group` (
+    `id`          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `school_id`   BIGINT UNSIGNED NOT NULL COMMENT '学校ID',
+    `group_no`    VARCHAR(16)  NOT NULL COMMENT '专业组编号，如 01/02',
+    `name`        VARCHAR(64)  DEFAULT NULL COMMENT '专业组名称',
+    `subject_req` VARCHAR(64)  NOT NULL COMMENT '选科要求，如 物理+化学',
+    `plan_count`  INT UNSIGNED DEFAULT NULL COMMENT '计划数',
+    `min_score`   INT UNSIGNED DEFAULT NULL COMMENT '2025最低分',
+    `min_rank`    INT UNSIGNED DEFAULT NULL COMMENT '2025最低位次',
+    `deleted`     TINYINT NOT NULL DEFAULT 0,
+    `create_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_mg_school` (`school_id`),
+    UNIQUE KEY `uk_school_group` (`school_id`, `group_no`)
+) ENGINE=InnoDB COMMENT='院校专业组';
+
+-- 一分一段表（位次法基础）
+CREATE TABLE IF NOT EXISTS `score_segment` (
+    `id`          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    `year`        SMALLINT UNSIGNED NOT NULL,
+    `province`    VARCHAR(32)  NOT NULL DEFAULT '四川',
+    `subject_type` VARCHAR(16) NOT NULL COMMENT '物理/历史',
+    `score`       INT UNSIGNED NOT NULL COMMENT '分数',
+    `cum_rank`    INT UNSIGNED NOT NULL COMMENT '该分数及以上累计人数(位次)',
+    `create_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (`id`),
+    KEY `idx_ss_year_subject` (`year`, `subject_type`)
+) ENGINE=InnoDB COMMENT='一分一段表';
+
+-- 专业表增加选科要求字段（3+1+2 的 4 选 2）

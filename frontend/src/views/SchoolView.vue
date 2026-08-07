@@ -58,6 +58,7 @@
 
 <script setup>
 import { reactive, ref, onMounted } from 'vue'
+import { ElMessageBox, ElMessage } from 'element-plus'
 import { getSchools, getScores } from '../api/modules'
 
 const filters = reactive({ name: '', province: '', level: '' })
@@ -89,8 +90,14 @@ async function loadScores() {
   }
 }
 
-function viewDetail(school) {
-  alert(`院校详情功能开发中\n${school.name}：${school.introduction || '暂无简介'}`)
+async function viewDetail(school) {
+  try {
+    await ElMessageBox.alert(
+      `${school.introduction || '暂无院校简介'}\n\n所在地区：${school.province || '—'} ${school.city || ''}\n办学层次：${school.level || '—'} · 类型：${school.type || '—'}\n${school.officialUrl ? '官网：' + school.officialUrl : ''}`,
+      `${school.name} - 院校详情`,
+      { confirmButtonText: '知道了', customStyle: { fontFamily: 'var(--font-sans)' } }
+    )
+  } catch (e) { /* 用户取消 */ }
 }
 
 onMounted(load)

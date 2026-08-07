@@ -56,7 +56,7 @@ body {
   padding: 8px 12px 20px;
   color: var(--text-primary);
 }
-.app-sidebar .logo span { color: var(--accent); }
+
 
 .nav-item {
   display: flex;

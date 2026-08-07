@@ -1,7 +1,7 @@
 <template>
   <div class="app-layout">
     <aside class="app-sidebar">
-      <div class="logo">四川高考<span>志愿</span></div>
+      <div class="logo">高考志愿推荐</div>
       <nav>
         <RouterLink to="/" class="nav-item" active-class="router-link-active" exact-active-class="router-link-active">
           <el-icon><HomeFilled /></el-icon> 首页

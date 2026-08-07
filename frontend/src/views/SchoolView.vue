@@ -23,7 +23,10 @@
       </div>
     </div>
 
-    <div class="app-card">
+    <div v-if="loading" class="state-tip">加载中...</div>
+    <div v-if="error" class="error-tip">{{ error }}</div>
+
+    <div class="app-card" v-show="!loading">
       <table class="apple-table">
         <thead>
           <tr>
@@ -67,18 +70,26 @@ const scoreMap = ref({})
 const page = ref(1)
 const total = ref(0)
 const totalPages = ref(1)
+const loading = ref(false)
+const error = ref('')
 
 async function load() {
-  const params = { page: page.value, size: 10 }
-  if (filters.name) params.name = filters.name
-  if (filters.province) params.province = filters.province
-  if (filters.level === '985') params.is985 = true
-  else if (filters.level === '211') params.is211 = true
-  const resp = await getSchools(params)
-  schools.value = resp.data.records
-  total.value = resp.data.total
-  totalPages.value = Math.ceil(resp.data.total / 10)
-  loadScores()
+  loading.value = true
+  error.value = ''
+  try {
+    const params = { page: page.value, size: 10 }
+    if (filters.name) params.name = filters.name
+    if (filters.province) params.province = filters.province
+    if (filters.level === '985') params.is985 = true
+    else if (filters.level === '211') params.is211 = true
+    const resp = await getSchools(params)
+    schools.value = resp.data.records
+    total.value = resp.data.total
+    totalPages.value = Math.ceil(resp.data.total / 10)
+    loadScores()
+  } catch (e) {
+    error.value = e.message
+  } finally { loading.value = false }
 }
 
 async function loadScores() {
@@ -108,4 +119,6 @@ onMounted(load)
   display: inline-block; padding: 1px 8px; border-radius: 980px;
   font-size: 11px; color: #fff; margin-right: 4px;
 }
+.state-tip { padding: 24px; text-align: center; color: var(--text-tertiary); }
+.error-tip { padding: 12px 16px; background: rgba(255,59,48,.08); color: var(--danger); border-radius: var(--radius-md); margin-bottom: 12px; font-size: 13px; }
 </style>

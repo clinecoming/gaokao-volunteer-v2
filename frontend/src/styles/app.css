@@ -1,0 +1,182 @@
+/* ===== Apple HIG 风格全局样式 ===== */
+:root {
+  /* 语义色（支持明暗模式） */
+  --bg: #f5f5f7;
+  --bg-elev: #ffffff;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #86868b;
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --separator: rgba(0, 0, 0, 0.1);
+  --success: #34c759;
+  --warning: #ff9500;
+  --danger: #ff3b30;
+  /* 字体栈：PingFang SC（Apple 中文字体）+ SF Pro */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  /* 圆角与间距 */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --spacing-unit: 8px;
+  --sidebar-width: 240px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+/* 侧边栏 */
+.app-sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: var(--sidebar-width);
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-right: 1px solid var(--separator);
+  padding: 20px 12px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+
+.app-sidebar .logo {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding: 8px 12px 20px;
+  color: var(--text-primary);
+}
+.app-sidebar .logo span { color: var(--accent); }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.2s;
+  margin-bottom: 2px;
+}
+.nav-item:hover { background: rgba(0, 0, 0, 0.05); }
+.nav-item.router-link-active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.app-main {
+  margin-left: var(--sidebar-width);
+  padding: 32px 40px;
+  max-width: 1000px;
+}
+
+/* 内容卡片（Apple 式柔和圆角） */
+.app-card {
+  background: var(--bg-elev);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+/* 大标题（Apple 典型的大标题层级） */
+.page-title {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 8px;
+}
+.page-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+/* 按钮（Apple 风格胶囊按钮） */
+.apple-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 980px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.apple-btn:hover { background: var(--accent-hover); }
+.apple-btn.secondary {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--text-primary);
+}
+.apple-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 输入框 */
+.apple-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  background: var(--bg-elev);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.apple-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+}
+
+/* 表格 */
+.apple-table { width: 100%; border-collapse: collapse; }
+.apple-table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  border-bottom: 1px solid var(--separator);
+}
+.apple-table td {
+  padding: 12px;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* 徽标（冲稳保） */
+.strategy-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 980px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.strategy-badge.chong { background: #ffd60a; color: #333; }
+.strategy-badge.wen { background: #30d158; color: #fff; }
+.strategy-badge.bao { background: #0a84ff; color: #fff; }
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000;
+    --bg-elev: #1c1c1e;
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --separator: rgba(255, 255, 255, 0.15);
+  }
+  .app-sidebar { background: rgba(28, 28, 30, 0.72); }
+  .nav-item:hover { background: rgba(255, 255, 255, 0.08); }
+}

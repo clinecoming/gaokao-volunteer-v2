@@ -1,33 +1,20 @@
 <template>
-  <div style="margin-bottom: 20px">
-    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px">
-      <span class="sec-dot" :style="{ background: color }"></span>
-      <span style="font-size: 15px; font-weight: 700">{{ title }}</span>
-      <span style="font-size: 12px; color: var(--text-tertiary)">{{ items.length }} 个志愿</span>
+  <div class="section">
+    <div class="section-header">
+      <span class="sec-icon" :style="{ background: color, boxShadow: `0 4px 12px ${color}55` }">{{ title }}</span>
+      <span class="sec-title">{{ title }} · 冲刺</span>
+      <span class="sec-count">{{ items.length }} 个志愿</span>
     </div>
-    <table v-if="items.length" class="apple-table">
-      <thead>
-        <tr>
-          <th>院校</th><th>专业组</th><th>选科要求</th><th>计划</th><th>最低分</th><th>最低位次</th><th>位次差</th><th>建议</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="item in items" :key="item.groupId">
-          <td style="font-weight: 600">{{ item.schoolName }}</td>
-          <td>{{ item.groupName || item.groupNo }}</td>
-          <td style="font-size: 12px">{{ item.subjectReq }}</td>
-          <td>{{ item.planCount ?? '—' }}</td>
-          <td>{{ item.minScore ?? '—' }}</td>
-          <td>{{ item.minRank ?? '—' }}</td>
-          <td>
-            <span :class="['strategy-badge', badgeClass]">
-              {{ item.rankGap > 0 ? '+' : '' }}{{ item.rankGap }}
-            </span>
-          </td>
-          <td style="font-size: 12px; color: var(--text-secondary)">{{ item.reason }}</td>
-        </tr>
-      </tbody>
-    </table>
+    <div v-if="items.length" class="group-table">
+      <div v-for="item in items" :key="item.groupId" class="group-row">
+        <div class="g-school">{{ item.schoolName }}</div>
+        <div class="g-group">{{ item.groupName || item.groupNo }}</div>
+        <div class="g-req">{{ item.subjectReq }}</div>
+        <div class="g-score">{{ item.minScore ?? '—' }}分</div>
+        <div class="g-rank">位次 {{ item.minRank ?? '—' }}</div>
+        <span :class="['strategy-badge', badgeClass]">{{ item.rankGap > 0 ? '+' : '' }}{{ item.rankGap }}</span>
+      </div>
+    </div>
     <div v-else class="empty-tip">{{ empty }}</div>
   </div>
 </template>
@@ -39,6 +26,35 @@ const badgeClass = computed(() => ({ '冲': 'chong', '稳': 'wen', '保': 'bao' 
 </script>
 
 <style scoped>
-.sec-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.empty-tip { padding: 16px; text-align: center; color: var(--text-tertiary); font-size: 13px; background: var(--bg); border-radius: var(--radius-md); }
+.section { margin-bottom: 28px; }
+.section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.sec-icon {
+  width: 30px; height: 30px; border-radius: 9px; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+}
+.sec-title { font-size: 16px; font-weight: 700; }
+.sec-count { font-size: 12px; color: var(--text-tertiary); }
+
+.group-table { border: 1px solid var(--separator); border-radius: 16px; overflow: hidden; }
+.group-row {
+  display: grid; grid-template-columns: 1.2fr 1.6fr 0.8fr 0.7fr 0.9fr 0.7fr;
+  align-items: center; gap: 10px;
+  padding: 13px 16px; font-size: 13px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  transition: background 0.15s;
+}
+.group-row:last-child { border-bottom: none; }
+.group-row:hover { background: var(--bg-subtle); }
+.g-school { font-weight: 600; }
+.g-group { color: var(--text-primary); }
+.g-req { color: var(--text-secondary); font-size: 12px; }
+.g-score { font-weight: 600; }
+.g-rank { color: var(--text-secondary); font-size: 12px; }
+.empty-tip { padding: 20px; text-align: center; color: var(--text-tertiary); font-size: 13px; background: var(--bg-subtle); border-radius: 16px; }
+
+@media (max-width: 768px) {
+  .group-row { grid-template-columns: 1fr 1fr; font-size: 12px; }
+  .g-req, .g-rank { font-size: 11px; }
+}
 </style>

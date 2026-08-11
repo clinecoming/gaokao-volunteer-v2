@@ -7,6 +7,8 @@ export const getSchool = (id) => api.get(`/schools/${id}`)
 export const getMajors = (params) => api.get('/majors', { params })
 // 分数线
 export const getScores = (params) => api.get('/scores', { params })
+// 专业组
+export const getSchoolGroups = (schoolId) => api.get(`/schools/${schoolId}/groups`)
 // 推荐
 export const getRecommendations = (data) => api.post('/recommendations', data)
 // 认证

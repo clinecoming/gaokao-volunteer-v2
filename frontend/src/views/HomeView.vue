@@ -12,6 +12,14 @@
       <div class="hero-icon">🎓</div>
     </div>
 
+    <!-- 数据统计条 -->
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num">32</div><div class="stat-label">收录院校</div></div>
+      <div class="stat-item"><div class="stat-num">62</div><div class="stat-label">专业组</div></div>
+      <div class="stat-item"><div class="stat-num">39</div><div class="stat-label">一分一段</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">核心功能</div></div>
+    </div>
+
     <div class="feature-grid">
       <RouterLink to="/schools" class="feature-card">
         <div class="feature-icon" style="background: linear-gradient(135deg,#0071e3,#5ac8fa)">
@@ -39,6 +47,27 @@
         <div class="feature-desc">查询招生政策、投档规则、加分政策</div>
         <div class="feature-arrow">→</div>
       </RouterLink>
+    </div>
+
+    <!-- 使用流程 -->
+    <div class="steps-card">
+      <div class="info-title">三步完成志愿规划</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body"><div class="step-title">查询院校</div><div class="step-desc">按层次/类型筛选，查看历年录取分数</div></div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body"><div class="step-title">输入分数</div><div class="step-desc">选择选科组合，生成冲稳保方案</div></div>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body"><div class="step-title">参考政策</div><div class="step-desc">查询投档规则与加分政策</div></div>
+        </div>
+      </div>
     </div>
 
     <div class="app-card">
@@ -95,8 +124,42 @@
 .info-list { padding-left: 18px; color: var(--text-secondary); font-size: 13px; line-height: 2; }
 .info-list strong { color: var(--text-primary); }
 
+.stats-row {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px; margin-bottom: 22px;
+}
+.stat-item {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-radius: 16px; padding: 18px; text-align: center;
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: var(--shadow-sm);
+}
+.stat-num { font-size: 30px; font-weight: 700; color: var(--accent); }
+.stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+
+.steps-card {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-radius: 20px; padding: 24px 28px; margin-bottom: 20px;
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: var(--shadow-sm);
+}
+.steps { display: flex; align-items: center; gap: 16px; margin-top: 14px; }
+.step { display: flex; align-items: center; gap: 10px; flex: 1; }
+.step-num {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), #5ac8fa);
+  color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.step-title { font-size: 14px; font-weight: 600; }
+.step-desc { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+.step-arrow { color: var(--text-tertiary); font-size: 18px; }
+
 @media (max-width: 768px) {
   .hero-card { padding: 24px; }
   .hero-icon { font-size: 44px; }
+  .steps { flex-direction: column; }
+  .step-arrow { transform: rotate(90deg); }
 }
 </style>

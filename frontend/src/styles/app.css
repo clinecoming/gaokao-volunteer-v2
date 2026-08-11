@@ -256,3 +256,50 @@ select.apple-input { cursor: pointer; appearance: none; padding-right: 32px;
   .page-title { font-size: 28px; }
   .app-card { padding: 20px; border-radius: 20px; }
 }
+
+/* ===== 弹窗固定（挂载到 body 的 Element Plus 弹窗）===== */
+.el-overlay-dialog {
+  position: fixed !important;
+  inset: 0 !important;
+  overflow: hidden !important;
+  overflow-y: hidden !important;
+}
+.el-overlay-dialog .el-dialog__body {
+  overflow-y: auto !important;
+  max-height: calc(80vh - 140px);
+}
+.school-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ===== 弹窗滚动条隐藏 + 滚动进度条 ===== */
+.el-overlay-dialog .el-dialog__body {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* IE/Edge */
+}
+.el-overlay-dialog .el-dialog__body::-webkit-scrollbar {
+  display: none;                  /* Chrome/Safari */
+}
+/* 滚动进度条容器 */
+.dialog-scrollbar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 0 0 4px 4px;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+.dialog-scrollbar .bar {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 0 0 4px 4px;
+  transition: width 0.08s linear;
+}
+.el-dialog { position: relative; }
